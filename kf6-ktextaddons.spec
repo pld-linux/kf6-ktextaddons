@@ -10,12 +10,12 @@
 Summary:	Various text handling addons for KF6
 Summary(pl.UTF-8):	Różne dodatki do obsługi tekstu dla KF6
 Name:		kf6-ktextaddons
-Version:	1.7.1
+Version:	1.8.0
 Release:	1
 License:	BSD
 Group:		X11/Libraries
 Source0:	https://download.kde.org/stable/ktextaddons/%{kfname}-%{version}.tar.xz
-# Source0-md5:	8f2d705f6fd297937956801b75f74531
+# Source0-md5:	a149c1e4cef8a19e420cc058e575c560
 URL:		https://kde.org/
 BuildRequires:	Qt6Core-devel >= %{qt6_ver}
 BuildRequires:	Qt6Gui-devel >= %{qt6_ver}
