@@ -10,12 +10,12 @@
 Summary:	Various text handling addons for KF6
 Summary(pl.UTF-8):	Różne dodatki do obsługi tekstu dla KF6
 Name:		kf6-ktextaddons
-Version:	1.8.0
+Version:	2.0.1
 Release:	1
 License:	BSD
 Group:		X11/Libraries
 Source0:	https://download.kde.org/stable/ktextaddons/%{kfname}-%{version}.tar.xz
-# Source0-md5:	a149c1e4cef8a19e420cc058e575c560
+# Source0-md5:	04175a8acd2ca0b55823658abf8346a4
 URL:		https://kde.org/
 BuildRequires:	Qt6Core-devel >= %{qt6_ver}
 BuildRequires:	Qt6Gui-devel >= %{qt6_ver}
@@ -111,51 +111,59 @@ rm -rf $RPM_BUILD_ROOT
 
 %files -f %{kfname}.lang
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libKF6TextAddonsWidgets.so.*.*.*
+%{_libdir}/libKF6TextAddonsWidgets.so.*.*.*
 %ghost %{_libdir}/libKF6TextAddonsWidgets.so.1
-%attr(755,root,root) %{_libdir}/libKF6TextAutoCorrectionCore.so.*.*.*
+%{_libdir}/libKF6TextAutoCorrectionCore.so.*.*.*
 %ghost %{_libdir}/libKF6TextAutoCorrectionCore.so.1
-%attr(755,root,root) %{_libdir}/libKF6TextAutoCorrectionWidgets.so.*.*.*
+%{_libdir}/libKF6TextAutoCorrectionWidgets.so.*.*.*
 %ghost %{_libdir}/libKF6TextAutoCorrectionWidgets.so.1
-%attr(755,root,root) %{_libdir}/libKF6TextCustomEditor.so.*.*.*
+%{_libdir}/libKF6TextCustomEditor.so.*.*.*
 %ghost %{_libdir}/libKF6TextCustomEditor.so.1
-%attr(755,root,root) %{_libdir}/libKF6TextEditTextToSpeech.so.*.*.*
+%{_libdir}/libKF6TextEditTextToSpeech.so.*.*.*
 %ghost %{_libdir}/libKF6TextEditTextToSpeech.so.1
-%attr(755,root,root) %{_libdir}/libKF6TextEmoticonsCore.so.*.*.*
+%{_libdir}/libKF6TextEmoticonsCore.so.*.*.*
 %ghost %{_libdir}/libKF6TextEmoticonsCore.so.1
-%attr(755,root,root) %{_libdir}/libKF6TextEmoticonsWidgets.so.*.*.*
+%{_libdir}/libKF6TextEmoticonsWidgets.so.*.*.*
 %ghost %{_libdir}/libKF6TextEmoticonsWidgets.so.1
-%attr(755,root,root) %{_libdir}/libKF6TextGrammarCheck.so.*.*.*
+%{_libdir}/libKF6TextGrammarCheck.so.*.*.*
 %ghost %{_libdir}/libKF6TextGrammarCheck.so.1
-%attr(755,root,root) %{_libdir}/libKF6TextTranslator.so.*.*.*
+%{_libdir}/libKF6TextTranslator.so.*.*.*
 %ghost %{_libdir}/libKF6TextTranslator.so.1
-%attr(755,root,root) %{_libdir}/libKF6TextUtils.so.*.*.*
+%{_libdir}/libKF6TextUtils.so.*.*.*
 %ghost %{_libdir}/libKF6TextUtils.so.1
 %ghost %{_libdir}/libKF6TextAutoGenerateText.so.1
-%attr(755,root,root) %{_libdir}/libKF6TextAutoGenerateText.so.*.*
+%{_libdir}/libKF6TextAutoGenerateText.so.*.*
 %ghost %{_libdir}/libKF6TextSpeechToText.so.1
-%attr(755,root,root) %{_libdir}/libKF6TextSpeechToText.so.*.*
-%ghost %{_libdir}/libtextautogenerate-cmark-rc-copy.so.0
-%attr(755,root,root) %{_libdir}/libtextautogenerate-cmark-rc-copy.so.*.*
+%{_libdir}/libKF6TextSpeechToText.so.*.*
 %ghost %{_libdir}/libtextautogenerategenericnetwork.so.1
-%attr(755,root,root) %{_libdir}/libtextautogenerategenericnetwork.so.*.*
+%{_libdir}/libtextautogenerategenericnetwork.so.*.*
 %ghost %{_libdir}/libtextautogenerateollama.so.1
-%attr(755,root,root) %{_libdir}/libtextautogenerateollama.so.*.*
-%attr(755,root,root) %{_libdir}/qt6/plugins/designer/textcustomeditor.so
-%attr(755,root,root) %{_libdir}/qt6/plugins/designer/texttranslatorwidgets6.so
+%{_libdir}/libtextautogenerateollama.so.*.*
+%ghost %{_libdir}/libtextautogenerateollamacloud.so.1
+%{_libdir}/libtextautogenerateollamacloud.so.*.*
+%ghost %{_libdir}/libtextautogenerateollamacommon.so.1
+%{_libdir}/libtextautogenerateollamacommon.so.*.*
+%ghost %{_libdir}/libtextautogenerateollamaonline.so.1
+%{_libdir}/libtextautogenerateollamaonline.so.*.*
+%ghost %{_libdir}/libtextutils-cmark-rc-copy.so.0
+%{_libdir}/libtextutils-cmark-rc-copy.so.*.*
+%{_libdir}/qt6/plugins/designer/textcustomeditor.so
+%{_libdir}/qt6/plugins/designer/texttranslatorwidgets6.so
 %dir %{_libdir}/qt6/plugins/kf6/translator
-%attr(755,root,root) %{_libdir}/qt6/plugins/kf6/translator/translator_bing.so
-%attr(755,root,root) %{_libdir}/qt6/plugins/kf6/translator/translator_deepl.so
-%attr(755,root,root) %{_libdir}/qt6/plugins/kf6/translator/translator_google.so
-%attr(755,root,root) %{_libdir}/qt6/plugins/kf6/translator/translator_libretranslate.so
-%attr(755,root,root) %{_libdir}/qt6/plugins/kf6/translator/translator_lingva.so
-%attr(755,root,root) %{_libdir}/qt6/plugins/kf6/translator/translator_yandex.so
+%{_libdir}/qt6/plugins/kf6/translator/translator_bing.so
+%{_libdir}/qt6/plugins/kf6/translator/translator_deepl.so
+%{_libdir}/qt6/plugins/kf6/translator/translator_google.so
+%{_libdir}/qt6/plugins/kf6/translator/translator_libretranslate.so
+%{_libdir}/qt6/plugins/kf6/translator/translator_lingva.so
+%{_libdir}/qt6/plugins/kf6/translator/translator_yandex.so
 %dir %{_libdir}/qt6/plugins/kf6/speechtotext
-%attr(755,root,root) %{_libdir}/qt6/plugins/kf6/speechtotext/speechtotext_google.so
-%attr(755,root,root) %{_libdir}/qt6/plugins/kf6/speechtotext/speechtotext_whisper.so
+%{_libdir}/qt6/plugins/kf6/speechtotext/speechtotext_google.so
+%{_libdir}/qt6/plugins/kf6/speechtotext/speechtotext_whisper.so
 %dir %{_libdir}/qt6/plugins/kf6/textautogeneratetext
-%attr(755,root,root) %{_libdir}/qt6/plugins/kf6/textautogeneratetext/autogeneratetext_genericnetwork.so
-%attr(755,root,root) %{_libdir}/qt6/plugins/kf6/textautogeneratetext/autogeneratetext_ollama.so
+%{_libdir}/qt6/plugins/kf6/textautogeneratetext/autogeneratetext_genericnetwork.so
+%{_libdir}/qt6/plugins/kf6/textautogeneratetext/autogeneratetext_ollama.so
+%{_libdir}/qt6/plugins/kf6/textautogeneratetext/autogeneratetext_ollamacloud.so
+%{_libdir}/qt6/plugins/kf6/textautogeneratetext/autogeneratetext_ollamaonline.so
 %{_datadir}/qlogging-categories6/ktextaddons.categories
 %{_datadir}/qlogging-categories6/ktextaddons.renamecategories
 
@@ -173,7 +181,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libKF6TextUtils.so
 %{_libdir}/libKF6TextAutoGenerateText.so
 %{_libdir}/libKF6TextSpeechToText.so
-%{_libdir}/libtextautogenerate-cmark-rc-copy.so
+%{_libdir}/libtextutils-cmark-rc-copy.so
 %{_includedir}/KF6/TextAddonsWidgets
 %{_includedir}/KF6/TextAutoCorrectionCore
 %{_includedir}/KF6/TextAutoCorrectionWidgets
@@ -188,7 +196,6 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/KF6/TextUtils
 %{_libdir}/cmake/KF6TextAutoGenerateText
 %{_libdir}/cmake/KF6TextSpeechToText
-%{_libdir}/cmake/textautogenerate-cmark-rc-copy
 %{_libdir}/cmake/KF6TextAddonsWidgets
 %{_libdir}/cmake/KF6TextAutoCorrectionCore
 %{_libdir}/cmake/KF6TextAutoCorrectionWidgets
@@ -199,3 +206,4 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/KF6TextGrammarCheck
 %{_libdir}/cmake/KF6TextTranslator
 %{_libdir}/cmake/KF6TextUtils
+%{_libdir}/cmake/textutils-cmark-rc-copy
