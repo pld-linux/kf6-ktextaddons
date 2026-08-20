@@ -10,12 +10,12 @@
 Summary:	Various text handling addons for KF6
 Summary(pl.UTF-8):	Różne dodatki do obsługi tekstu dla KF6
 Name:		kf6-ktextaddons
-Version:	2.0.1
-Release:	2
+Version:	2.1.2
+Release:	1
 License:	BSD
 Group:		X11/Libraries
 Source0:	https://download.kde.org/stable/ktextaddons/%{kfname}-%{version}.tar.xz
-# Source0-md5:	04175a8acd2ca0b55823658abf8346a4
+# Source0-md5:	f345f115cb43e387798628e1249d9c0f
 URL:		https://kde.org/
 BuildRequires:	Qt6Core-devel >= %{qt6_ver}
 BuildRequires:	Qt6Gui-devel >= %{qt6_ver}
@@ -117,6 +117,10 @@ rm -rf $RPM_BUILD_ROOT
 %ghost %{_libdir}/libKF6TextAutoCorrectionCore.so.1
 %{_libdir}/libKF6TextAutoCorrectionWidgets.so.*.*.*
 %ghost %{_libdir}/libKF6TextAutoCorrectionWidgets.so.1
+%ghost %{_libdir}/libKF6TextAutoGenerateTextMcpProtocolCore.so.1
+%{_libdir}/libKF6TextAutoGenerateTextMcpProtocolCore.so.*.*.*
+%ghost %{_libdir}/libKF6TextAutoGenerateTextMcpProtocolWidgets.so.1
+%{_libdir}/libKF6TextAutoGenerateTextMcpProtocolWidgets.so.*.*.*
 %{_libdir}/libKF6TextCustomEditor.so.*.*.*
 %ghost %{_libdir}/libKF6TextCustomEditor.so.1
 %{_libdir}/libKF6TextEditTextToSpeech.so.*.*.*
@@ -135,6 +139,14 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libKF6TextAutoGenerateText.so.*.*
 %ghost %{_libdir}/libKF6TextSpeechToText.so.1
 %{_libdir}/libKF6TextSpeechToText.so.*.*
+%{_libdir}/libmcpprotocolclientplugin.so.0
+%{_libdir}/libmcpprotocolserverplugin.so.0
+%ghost %{_libdir}/libtextautogeneratellamacpp.so.1
+%{_libdir}/libtextautogeneratellamacpp.so.*.*.*
+%ghost %{_libdir}/libtextautogeneratelmstudio.so.1
+%{_libdir}/libtextautogeneratelmstudio.so.*.*.*
+%ghost %{_libdir}/libtextautogenerateplugincommon.so.1
+%{_libdir}/libtextautogenerateplugincommon.so.*.*.*
 %ghost %{_libdir}/libtextautogenerategenericnetwork.so.1
 %{_libdir}/libtextautogenerategenericnetwork.so.*.*
 %ghost %{_libdir}/libtextautogenerateollama.so.1
@@ -161,9 +173,15 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/qt6/plugins/kf6/speechtotext/speechtotext_whisper.so
 %dir %{_libdir}/qt6/plugins/kf6/textautogeneratetext
 %{_libdir}/qt6/plugins/kf6/textautogeneratetext/autogeneratetext_genericnetwork.so
+%{_libdir}/qt6/plugins/kf6/textautogeneratetext/autogeneratetext_llamacpp.so
+%{_libdir}/qt6/plugins/kf6/textautogeneratetext/autogeneratetext_lmstudio.so
 %{_libdir}/qt6/plugins/kf6/textautogeneratetext/autogeneratetext_ollama.so
 %{_libdir}/qt6/plugins/kf6/textautogeneratetext/autogeneratetext_ollamacloud.so
 %{_libdir}/qt6/plugins/kf6/textautogeneratetext/autogeneratetext_ollamaonline.so
+%dir %{_libdir}/qt6/plugins/kf6/textautogeneratetext/mcpprotocol
+%{_libdir}/qt6/plugins/kf6/textautogeneratetext/mcpprotocol/autogeneratetext_mcpprotocolclientplugin.so
+%{_libdir}/qt6/plugins/kf6/textautogeneratetext/mcpprotocol/autogeneratetext_mcpprotocolserverplugin.so
+%{_datadir}/config.kcfg/textautogeneratetextglobalconfig.kcfg
 %{_datadir}/qlogging-categories6/ktextaddons.categories
 %{_datadir}/qlogging-categories6/ktextaddons.renamecategories
 
@@ -172,6 +190,8 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libKF6TextAddonsWidgets.so
 %{_libdir}/libKF6TextAutoCorrectionCore.so
 %{_libdir}/libKF6TextAutoCorrectionWidgets.so
+%{_libdir}/libKF6TextAutoGenerateTextMcpProtocolCore.so
+%{_libdir}/libKF6TextAutoGenerateTextMcpProtocolWidgets.so
 %{_libdir}/libKF6TextCustomEditor.so
 %{_libdir}/libKF6TextEditTextToSpeech.so
 %{_libdir}/libKF6TextEmoticonsCore.so
@@ -185,6 +205,8 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/KF6/TextAddonsWidgets
 %{_includedir}/KF6/TextAutoCorrectionCore
 %{_includedir}/KF6/TextAutoCorrectionWidgets
+%{_includedir}/KF6/TextAutoGenerateTextMcpProtocolCore
+%{_includedir}/KF6/TextAutoGenerateTextMcpProtocolWidgets
 %{_includedir}/KF6/TextCustomEditor
 %{_includedir}/KF6/TextEditTextToSpeech
 %{_includedir}/KF6/TextEmoticonsCore
@@ -199,6 +221,8 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/KF6TextAddonsWidgets
 %{_libdir}/cmake/KF6TextAutoCorrectionCore
 %{_libdir}/cmake/KF6TextAutoCorrectionWidgets
+%{_libdir}/cmake/KF6TextAutoGenerateTextMcpProtocolCore
+%{_libdir}/cmake/KF6TextAutoGenerateTextMcpProtocolWidgets
 %{_libdir}/cmake/KF6TextCustomEditor
 %{_libdir}/cmake/KF6TextEditTextToSpeech
 %{_libdir}/cmake/KF6TextEmoticonsCore
