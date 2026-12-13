@@ -10,12 +10,12 @@
 Summary:	Various text handling addons for KF6
 Summary(pl.UTF-8):	Różne dodatki do obsługi tekstu dla KF6
 Name:		kf6-ktextaddons
-Version:	2.1.2
+Version:	2.3.0
 Release:	1
 License:	BSD
 Group:		X11/Libraries
 Source0:	https://download.kde.org/stable/ktextaddons/%{kfname}-%{version}.tar.xz
-# Source0-md5:	f345f115cb43e387798628e1249d9c0f
+# Source0-md5:	8a25776e2c31b78ebad35d7828a41321
 URL:		https://kde.org/
 BuildRequires:	Qt6Core-devel >= %{qt6_ver}
 BuildRequires:	Qt6Gui-devel >= %{qt6_ver}
@@ -101,6 +101,8 @@ rm -rf $RPM_BUILD_ROOT
 
 %ninja_install -C build
 
+sed -i -e 's|/usr/bin/env python3|/usr/bin/python3|' $RPM_BUILD_ROOT%{_bindir}/*.py
+
 %find_lang %{kfname} --all-name
 
 %clean
@@ -111,6 +113,16 @@ rm -rf $RPM_BUILD_ROOT
 
 %files -f %{kfname}.lang
 %defattr(644,root,root,755)
+%attr(755,root,root) %{_bindir}/kokoro_helper.py
+%attr(755,root,root) %{_bindir}/whisper_helper.py
+%ghost %{_libdir}/libkokoroinstalltexttospeech.so.1
+%{_libdir}/libkokoroinstalltexttospeech.so.*.*.*
+%ghost %{_libdir}/libkokorotexttospeech.so.1
+%{_libdir}/libkokorotexttospeech.so.*.*.*
+%ghost %{_libdir}/libspeechtotextwhisper.so.1
+%{_libdir}/libspeechtotextwhisper.so.*.*.*
+%ghost %{_libdir}/libspeechtotextwhisperinstall.so.1
+%{_libdir}/libspeechtotextwhisperinstall.so.*.*.*
 %{_libdir}/libKF6TextAddonsWidgets.so.*.*.*
 %ghost %{_libdir}/libKF6TextAddonsWidgets.so.1
 %{_libdir}/libKF6TextAutoCorrectionCore.so.*.*.*
@@ -169,7 +181,6 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/qt6/plugins/kf6/translator/translator_lingva.so
 %{_libdir}/qt6/plugins/kf6/translator/translator_yandex.so
 %dir %{_libdir}/qt6/plugins/kf6/speechtotext
-%{_libdir}/qt6/plugins/kf6/speechtotext/speechtotext_google.so
 %{_libdir}/qt6/plugins/kf6/speechtotext/speechtotext_whisper.so
 %dir %{_libdir}/qt6/plugins/kf6/textautogeneratetext
 %{_libdir}/qt6/plugins/kf6/textautogeneratetext/autogeneratetext_genericnetwork.so
@@ -181,6 +192,8 @@ rm -rf $RPM_BUILD_ROOT
 %dir %{_libdir}/qt6/plugins/kf6/textautogeneratetext/mcpprotocol
 %{_libdir}/qt6/plugins/kf6/textautogeneratetext/mcpprotocol/autogeneratetext_mcpprotocolclientplugin.so
 %{_libdir}/qt6/plugins/kf6/textautogeneratetext/mcpprotocol/autogeneratetext_mcpprotocolserverplugin.so
+%dir %{_libdir}/qt6/plugins/texttospeech
+%{_libdir}/qt6/plugins/texttospeech/KokoroTextToSpeechPlugin.so
 %{_datadir}/config.kcfg/textautogeneratetextglobalconfig.kcfg
 %{_datadir}/qlogging-categories6/ktextaddons.categories
 %{_datadir}/qlogging-categories6/ktextaddons.renamecategories
